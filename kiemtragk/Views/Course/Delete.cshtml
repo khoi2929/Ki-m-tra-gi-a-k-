@@ -1,0 +1,31 @@
+﻿@model kiemtragk.Models.Course
+@{
+    ViewData["Title"] = "Xóa học phần";
+}
+
+<div class="container mt-4" style="max-width: 500px;">
+    <div class="card border-danger shadow">
+        <div class="card-header bg-danger text-white text-center">
+            <h4 class="mb-0 fw-bold">XÁC NHẬN XÓA HỌC PHẦN?</h4>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning text-center">
+                Hành động này không thể hoàn tác. Bạn có chắc chắn muốn xóa học phần này không?
+            </div>
+            <div class="mb-3 text-center">
+                <img src="@Model.Image" class="img-thumbnail mb-3" style="max-height: 150px;" />
+                <h5 class="fw-bold text-danger">@Model.Name</h5>
+                <p class="mb-1"><strong>Giảng viên:</strong> @Model.Lecturer</p>
+                <p><strong>Số tín chỉ:</strong> @Model.Credits tín chỉ</p>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between mt-3">
+                    <a asp-action="Index" class="btn btn-secondary fw-bold">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-danger fw-bold px-4">Đồng ý xóa</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

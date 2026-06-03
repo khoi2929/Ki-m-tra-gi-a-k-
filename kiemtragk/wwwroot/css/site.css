@@ -1,0 +1,69 @@
+/* --- ĐỊNH DẠNG CHUNG --- */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* --- TỐI ƯU CÁC THẺ HỌC PHẦN (CARD) --- */
+.transition-card {
+    transition: transform 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+    .transition-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0.75rem 2rem rgba(13, 110, 253, 0.15) !important;
+    }
+
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- LÀM ĐẸP THANH PHÂN TRANG (PAGINATION) --- */
+.pagination .page-link {
+    color: #0d6efd;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+}
+
+/* --- ĐỊNH DẠNG THANH MENU (NAVBAR) --- */
+.navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* --- BẢNG DANH SÁCH ĐÃ ĐĂNG KÝ --- */
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.table thead {
+    background-color: #198754;
+    color: white;
+}
+
+/* Hiệu ứng badge mềm mại */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+    font-weight: 600;
+}

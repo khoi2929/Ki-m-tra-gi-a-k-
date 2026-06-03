@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập hệ thống";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="fw-bold mb-0"><i class="bi bi-shield-lock-fill me-2"></i>ĐĂNG NHẬP</h3>
+                    <small class="text-white-50">Cổng thông tin đăng ký học phần</small>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Login" asp-route-returnurl="@returnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger alert alert-danger py-2 d-none-if-empty"></div>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="email" name="email" class="form-control" id="floatingInput" placeholder="name@example.com" required autocomplete="email" />
+                            <label for="floatingInput"><i class="bi bi-envelope-fill me-2"></i>Địa chỉ Email</label>
+                        </div>
+                        
+                        <div class="form-floating mb-3">
+                            <input type="password" name="password" class="form-control" id="floatingPassword" placeholder="Password" required autocomplete="current-password" />
+                            <label for="floatingPassword"><i class="bi bi-key-fill me-2"></i>Mật khẩu</label>
+                        </div>
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" name="rememberMe" value="true" id="flexCheckDefault">
+                            <label class="form-check-input-label text-secondary" for="flexCheckDefault">
+                                Duy trì đăng nhập trên thiết bị này
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold shadow-sm mb-3">
+                            <i class="bi bi-box-arrow-in-right me-2"></i> ĐĂNG NHẬP NGAY
+                        </button>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light border-0">
+                    <div class="small text-muted">
+                        Tài khoản test Admin mặc định: <br>
+                        <strong class="text-primary">admin@kiemtra.com</strong> / <strong class="text-primary">admin@123</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        .d-none-if-empty:empty {
+            display: none !important;
+        }
+    </style>
+}

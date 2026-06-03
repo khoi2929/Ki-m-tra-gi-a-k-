@@ -1,0 +1,57 @@
+﻿@model kiemtragk.Models.Course
+@{
+    ViewData["Title"] = "Cập nhật học phần";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-dark text-center">
+            <h4 class="mb-0 fw-bold">CẬP NHẬT THÔNG TIN HỌC PHẦN</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label fw-bold">Tên học phần</label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Image" class="form-label fw-bold">Đường dẫn ảnh minh họa</label>
+                    <input asp-for="Image" class="form-control" />
+                    <span asp-validation-for="Image" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Credits" class="form-label fw-bold">Số tín chỉ</label>
+                        <input asp-for="Credits" type="number" class="form-control" />
+                        <span asp-validation-for="Credits" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CategoryId" class="form-label fw-bold">Danh mục</label>
+                        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId"></select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Lecturer" class="form-label fw-bold">Giảng viên phụ trách</label>
+                    <input asp-for="Lecturer" class="form-control" />
+                    <span asp-validation-for="Lecturer" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary fw-bold">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-warning fw-bold px-4 text-dark">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

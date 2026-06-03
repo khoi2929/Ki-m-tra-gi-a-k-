@@ -1,0 +1,72 @@
+﻿@model IEnumerable<kiemtragk.Models.Enrollment>
+@{
+    ViewData["Title"] = "Học phần đã đăng ký";
+}
+
+<div class="container mt-4">
+    <h2 class="text-success fw-bold text-uppercase mb-4">
+        <i class="bi bi-journal-check me-2"></i>Danh Sách Học Phần Đã Đăng Ký
+    </h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="table-responsive shadow-sm border rounded-3 bg-white">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-success text-dark">
+                <tr>
+                    <th class="text-center" style="width: 80px;">STT</th>
+                    <th>Tên học phần</th>
+                    <th style="width: 150px;">Số tín chỉ</th>
+                    <th>Giảng viên</th>
+                    <th style="width: 180px;">Ngày đăng ký</th>
+                    <th class="text-center" style="width: 150px;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    int stt = 1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold text-secondary">@(stt++)</td>
+                            <td class="fw-bold text-dark">@item.Course?.Name</td>
+                            <td>
+                                <span class="badge bg-info text-dark">@item.Course?.Credits tín chỉ</span>
+                            </td>
+                            <td>
+                                <i class="bi bi-person-workspace me-1 text-muted"></i>@item.Course?.Lecturer
+                            </td>
+                            <td class="text-muted">@item.EnrollDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-center">
+                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn hủy đăng ký học phần này không?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3 shadow-sm">
+                                        <i class="bi bi-trash3-fill me-1"></i> Hủy môn
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-calendar-x display-4 d-block mb-3 text-warning"></i>
+                            <p class="mb-0 fw-bold">Bạn chưa đăng ký bất kỳ học phần nào trong học kỳ này!</p>
+                            <a href="/" class="btn btn-sm btn-primary mt-3 fw-bold rounded-pill px-4">
+                                <i class="bi bi-arrow-left-circle me-1"></i> Quay lại trang chủ đăng ký ngay
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

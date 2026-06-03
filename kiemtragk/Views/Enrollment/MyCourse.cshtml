@@ -1,0 +1,11 @@
+﻿@model IEnumerable<kiemtragk.Models.Enrollment>
+<h3>Các học phần đã đăng ký</h3>
+<table class="table">
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Course.Name</td>
+            <td>@item.Course.Lecturer</td>
+        </tr>
+    }
+</table>
